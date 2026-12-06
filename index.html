@@ -1054,7 +1054,7 @@ const SPOTS=[
  {id:"ryujin",name:"Ryujin Suspension Bridge",area:"Hitachiota",lat:36.67,lon:140.53,months:[4,5,11],season:"Spring & Autumn",theme:["#b5452f","#f3cdb8"],shape:"bridge",love:4,crowd:2,
   short:"A long walking bridge over a dam lake, surrounded by mountains.",kaho:"I looked down one time. Never again 🙈",
   best:"Autumn leaves: November · carp streamers: spring",tip:"There's bungee jumping here — if you're brave!",access:"Best by car"},
- {id:"ushiku",photo:"photos/ushiku.jpg",name:"Ushiku Daibutsu",area:"Ushiku",lat:35.982,lon:140.218,months:[],season:"All year",allYear:true,theme:["#6b6f8a","#dad9ea"],shape:"buddha",love:4,crowd:2,
+ {id:"ushiku",photo:"photos/ushiku-daibutsu-winter-blue-sky.jpg",pickMonths:[12,1,2],name:"Ushiku Daibutsu",area:"Ushiku",lat:35.982,lon:140.218,months:[],season:"All year",allYear:true,theme:["#6b6f8a","#dad9ea"],shape:"buddha",love:4,crowd:2,
   short:"A giant bronze Buddha rising over the fields — one of the tallest statues in the world.",kaho:"Taller than the Statue of Liberty. Ibaraki doesn't do small.",
   best:"Any season · flowers around the grounds in spring–summer",tip:"You can go up inside the statue!",access:"JR Joban Line to Ushiku or Hitachino-Ushiku, then bus"},
  {id:"kasama",photo:"photos/kasama.jpg",name:"Kasama Inari & Pottery Town",area:"Kasama",lat:36.387,lon:140.26,months:[10,11],season:"Autumn",theme:["#c47a1c","#f6dfb0"],shape:"pottery",love:4,crowd:2,
@@ -1163,11 +1163,11 @@ function postLive(id){const d=new Date(Date.now()+9*36e5).toISOString().slice(0,
 function renderNow(){
   const row=document.getElementById("nowRow");if(!row)return;
   document.getElementById("nowMonth").textContent=MONTHS[MONTH];
-  const spots=SPOTS.filter(s=>!s.allYear&&s.months.includes(MONTH)).map(s=>({k:"go",s}));
+  const spots=[...SPOTS.filter(s=>(s.pickMonths||[]).includes(MONTH)).map(s=>({k:"go",s,pick:true})),...SPOTS.filter(s=>!s.allYear&&s.months.includes(MONTH)).map(s=>({k:"go",s}))];
   const food=SEASON_FOOD.filter(f=>f.months.includes(MONTH)).map(f=>({k:"eat",f}));
   const items=[];while(spots.length||food.length){if(spots.length)items.push(spots.shift());if(food.length)items.push(food.shift())}
   row.innerHTML=items.map((it,i)=>{
-    if(it.k==="go"){const s=it.s;return`<button class="nc" data-now-spot="${s.id}" style="--i:${i}"><div class="ncart">${art(s)}</div><div class="in"><span class="nb go">GO NOW</span><h3>${s.name.replace(/ [(“].*$/,"")}</h3><p>📍 ${s.area}</p></div></button>`}
+    if(it.k==="go"){const s=it.s;return`<button class="nc" data-now-spot="${s.id}" style="--i:${i}"><div class="ncart">${art(s)}</div><div class="in"><span class="nb go">${it.pick?"KAHO’S PICK":"GO NOW"}</span><h3>${s.name.replace(/ [(“].*$/,"")}</h3><p>📍 ${s.area}</p></div></button>`}
     const f=it.f,live=f.post&&postLive(f.post);
     const bgx=f.photo?`<img src="${f.photo}" alt="${f.name}" loading="lazy">`:`<div class="emo" style="background:${f.bg}">${f.emoji}</div>`;
     return`<a class="nc" ${live?`href="blog/${f.post}.html"`:`href="#home" data-go="${f.fold||"chips"}"`} style="--i:${i}">${bgx}<div class="in"><span class="nb eat">EAT NOW</span><h3>${f.name}</h3><p>${f.sub}</p></div></a>`}).join("");
