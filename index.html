@@ -634,7 +634,7 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
     <div class="quick">
       <a href="#guide" class="q-guide"><span class="e">📖</span><b>Free guidebook</b><span>The places I really go</span></a>
       <a href="#events"><span class="e">📅</span><b>This month</b><span>Ibaraki events</span></a>
-      <a href="#tours"><span class="e">🚐</span><b>Tours</b><span>Coming soon</span></a>
+      <a href="#tours"><span class="e">🚶</span><b>Tours</b><span>Mito walk, book now</span></a>
     </div>
     <a class="btn gold" href="https://buymeacoffee.com/kahorealjapan" target="_blank" rel="noopener" style="margin:14px 0 6px">☕ Support Kaho on Buy Me a Coffee</a>
     <p style="font-size:13px;line-height:1.5;color:var(--muted);text-align:center;margin:8px 4px 0">Your support goes to: 🚃 trips around Ibaraki to find new places for you · 📱 keeping this app, blog and free guidebook going · ⏰ less overtime, more time to make videos · 🍣 and sometimes, a little treat for me</p>
@@ -836,12 +836,13 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
 
   <!-- TOURS -->
   <section class="view" id="v-tours">
-    <div class="sec"><h2>Tours with Kaho</h2><span class="hand">coming soon!</span></div>
+    <div class="sec"><h2>Tours with Kaho</h2><span class="hand">book now!</span></div>
+    <div class="tour" style="margin-bottom:22px"><span class="soon" style="background:#7ee2a8">Book now</span><h3>Mito Walking Tour: Kodokan &amp; Kairakuen</h3><div class="meta"><span>⏱ 3–4 hours</span><span>📅 All year</span><span>👥 up to 3 people</span></div><ul><li>Kodokan (old samurai school)</li><li>Kairakuen &amp; Kobuntei, one of Japan's 3 great gardens</li><li>Optional: lunch at a local restaurant I like</li></ul><p style="font-size:14px;line-height:1.5;margin:10px 0 0">From <b>$160</b> per group · Meet at Mito Station · We walk and take the bus</p><a class="btn gold" href="mito-walking-tour.html">🚶 See plans &amp; request a date</a></div>
     <div id="tourList"></div>
     <a class="tours-banner" href="guide-request.html" style="margin-bottom:14px"><span class="e">📞</span><div><b>Video call &amp; restaurant booking</b><span>Talk with me, or let me book restaurants in Japan for you →</span></div></a>
     <div class="tour" style="background:var(--gold-soft)">
-      <h3>Booking opens soon</h3>
-      <p style="font-size:14px;line-height:1.5;margin:8px 0 0;color:#3d4454">I'm still preparing these tours, so you can't book yet. Follow me and you'll be the first to know!</p>
+      <h3>More tours coming soon</h3>
+      <p style="font-size:14px;line-height:1.5;margin:8px 0 0;color:#3d4454">I'm still preparing the other tours, so you can't book them yet. Follow me and you'll be the first to know!</p>
       <a class="btn dark" href="https://www.youtube.com/@kahofromjapan" target="_blank" rel="noopener">Follow on YouTube</a>
       <a class="btn" href="https://www.instagram.com/kahorealjapan" target="_blank" rel="noopener">Follow on Instagram</a>
     </div>
@@ -1748,7 +1749,7 @@ document.addEventListener("click",e=>{const m=e.target.closest("[data-evm]");if(
 
 /* routing */
 const VIEWS=["home","map","events","blog","tours","guide"];
-const BUBBLES={home:"Hi, I'm Kaho! Welcome to my Ibaraki",map:"Collect all 10 stamps. You can do it!",play:"Let's see how much you know 😏",cook:"Let's cook! Itadakimasu 🍚",blog:"Grab a tea. Let's talk 🍵",events:"What's on in Ibaraki? 📅",tours:"Tours are coming soon. Wait for me!",guide:"My guidebook — free for you! 📖"};
+const BUBBLES={home:"Hi, I'm Kaho! Welcome to my Ibaraki",map:"Collect all 10 stamps. You can do it!",play:"Let's see how much you know 😏",cook:"Let's cook! Itadakimasu 🍚",blog:"Grab a tea. Let's talk 🍵",events:"What's on in Ibaraki? 📅",tours:"Walk Mito with me! More tours coming soon",guide:"My guidebook — free for you! 📖"};
 function route(){
   let h=location.hash.slice(1);if(h==="cook"||h.startsWith("recipe")){bfilter="Recipes";h="blog"}if(!VIEWS.includes(h))h="home";
   VIEWS.forEach(v=>document.getElementById("v-"+v).classList.toggle("on",v===h));
