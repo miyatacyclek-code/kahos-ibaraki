@@ -206,6 +206,15 @@ section.view.on{display:block;animation:fade .25s}
 .quick b{font-family:"Fraunces";font-size:15px;line-height:1.15;margin-top:4px}
 .quick span:not(.e){font-size:12px;color:var(--muted);line-height:1.25}
 .quick a.q-guide span:not(.e){color:#cfe0da}
+/* featured tour (home top) */
+.ftour{display:block;margin:18px 0 22px;border-radius:24px;overflow:hidden;background:var(--card);border:2px solid var(--gold);color:var(--ink);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ftour img{display:block;width:100%;height:190px;object-fit:cover}
+.ftour .in{padding:16px 16px 18px}
+.ftour .tag{display:inline-block;background:#7ee2a8;color:#14202b;font-size:12px;font-weight:800;border-radius:99px;padding:4px 11px}
+.ftour h2{font-size:25px;line-height:1.15;margin:10px 0 6px}
+.ftour p{font-size:15px;line-height:1.5;margin:0 0 6px}
+.ftour .who{font-size:13px;color:var(--muted)}
+.ftour .go{display:block;margin-top:12px;background:var(--gold);color:#14202b;text-align:center;font-weight:800;font-size:16px;border-radius:99px;padding:13px}
 .tours-banner{display:flex;align-items:center;gap:12px;background:var(--gold-soft);border:2px solid var(--ink);border-radius:18px;padding:13px 14px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink);margin-top:18px}
 .tours-banner .e{font-size:30px}
 .tours-banner b{font-family:"Fraunces";font-size:17px;display:block}
@@ -346,7 +355,7 @@ section.view.on{display:block;animation:fade .25s}
 
 /* nav */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--ink);z-index:10}
-nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 nav.tabs a{text-decoration:none;color:var(--muted);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 12px}
 nav.tabs a .e{font-size:21px;filter:grayscale(1);opacity:.6;transition:.15s}
 nav.tabs a.on{color:var(--ink);font-weight:700}
@@ -545,7 +554,7 @@ a{color:inherit}
 .hb p{color:#d3d7e0;font-size:16px;line-height:1.45;margin:14px 0 0;max-width:330px;animation:hbFade 1s .5s both}
 .hb .hero-btns{margin-top:18px;animation:hbFade 1s .7s both}
 @keyframes hbFade{from{opacity:0;transform:translateY(16px)}}
-.hb .pill{border:0!important;border-radius:16px;padding:15px;font-weight:800;font-size:15px}
+.hb .pill{border:0!important;border-radius:16px;padding:15px 8px;white-space:nowrap;font-weight:800;font-size:15px}
 .hb .pill.gold{background:var(--gold);color:#111}
 .hb .pill.yt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(12px)}
 .statsB{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 18px 0}
@@ -611,8 +620,9 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
       <h1 aria-label="Ibaraki"><span>IBARA</span><span class="o">KI.</span></h1>
       <p>Ranked Japan's “least attractive” prefecture. I live here, about one hour from Tokyo. They're wrong.</p>
       <div class="hero-btns">
-        <button class="pill gold" data-go="chips">Explore →</button>
-        <a class="pill yt" href="https://www.youtube.com/@kahofromjapan" target="_blank" rel="noopener">▶ My YouTube</a>
+        <a class="pill gold" href="mito-walking-tour.html">🚶 Mito tour</a>
+        <button class="pill yt" data-go="chips">Explore</button>
+        <a class="pill yt" href="https://www.youtube.com/@kahofromjapan" target="_blank" rel="noopener">▶ YouTube</a>
       </div>
     </div>
   </header>
@@ -622,6 +632,7 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
 
   <!-- HOME -->
   <section class="view" id="v-home">
+    <a class="ftour" href="mito-walking-tour.html"><img src="photos/mito-station-gate.jpg" alt="Mito Station, the meeting point for the walking tour"><div class="in"><span class="tag">Book now</span><h2>Walk Mito with me</h2><p>Old samurai school, one of Japan's 3 great gardens, and lunch at a local place I like. 3 to 5 hours, from <b>$160</b>, +$50 for each extra person.</p><p class="who">Groups of 2 or 3 people, or women traveling alone. Only 4 groups per month.</p><span class="go">See plans &amp; request a date →</span></div></a>
     <div class="nowB"><div class="sec"><h2>Right now 🔥</h2><span class="hand" id="nowMonth"></span></div><div class="nowrow" id="nowRow"></div></div>
     <div class="popmap" id="popmap">
       <div class="k">KAHO'S IBARAKI</div>
@@ -837,7 +848,7 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
   <!-- TOURS -->
   <section class="view" id="v-tours">
     <div class="sec"><h2>Tours with Kaho</h2><span class="hand">book now!</span></div>
-    <div class="tour" style="margin-bottom:22px"><span class="soon" style="background:#7ee2a8">Book now</span><h3>Mito Walking Tour: Kodokan &amp; Kairakuen</h3><div class="meta"><span>⏱ 3–5 hours</span><span>📅 All year</span><span>👥 up to 3 people</span></div><ul><li>Mito Castle gate &amp; Kodokan (old samurai school)</li><li>Kairakuen, Kobuntei &amp; the bamboo forest, one of Japan's 3 great gardens</li><li>Tokiwa Shrine</li><li>Optional: lunch at a local restaurant I like, and a walk around Senba Lake</li></ul><p style="font-size:14px;line-height:1.5;margin:10px 0 0">From <b>$160</b> per group · Meet at Mito Station · We walk and take the bus</p><p style="font-size:15px;font-weight:800;color:var(--gold);margin:6px 0 0">⭐ Only 4 groups per month</p><a class="btn gold" href="mito-walking-tour.html">🚶 See plans &amp; request a date</a></div>
+    <div class="tour" style="margin-bottom:22px"><span class="soon" style="background:#7ee2a8">Book now</span><h3>Mito Walking Tour: Kodokan &amp; Kairakuen</h3><div class="meta"><span>⏱ 3–5 hours</span><span>📅 All year</span><span>👥 2–3 people, or women traveling alone</span></div><ul><li>Mito Castle gate &amp; Kodokan (old samurai school)</li><li>Kairakuen, Kobuntei &amp; the bamboo forest, one of Japan's 3 great gardens</li><li>Tokiwa Shrine</li><li>Optional: lunch at a local restaurant I like, and a walk around Senba Lake</li></ul><p style="font-size:14px;line-height:1.5;margin:10px 0 0">From <b>$160</b>, +$50 for each extra person · Meet at Mito Station · We walk and take the bus</p><p style="font-size:15px;font-weight:800;color:var(--gold);margin:6px 0 0">⭐ Only 4 groups per month</p><a class="btn gold" href="mito-walking-tour.html">🚶 See plans &amp; request a date</a></div>
     <div id="tourList"></div>
     <a class="tours-banner" href="guide-request.html" style="margin-bottom:14px"><span class="e">📞</span><div><b>Video call &amp; restaurant booking</b><span>Talk with me, or let me book restaurants in Japan for you →</span></div></a>
     <div class="tour" style="background:var(--gold-soft)">
@@ -1024,6 +1035,7 @@ nav.tabs .ind{background:rgba(255,201,74,.14)!important;border:1px solid rgba(25
   <a href="#home" data-v="home"><span class="e">🏠</span>Home</a>
   <a href="#map" data-v="map"><span class="e">🗾</span>Stamps</a>
   <a href="#events" data-v="events"><span class="e">📅</span>Events</a>
+  <a href="#tours" data-v="tours"><span class="e">🚶</span>Tours</a>
   <a href="#blog" data-v="blog"><span class="e">📝</span>Blog</a>
   <a href="#guide" data-v="guide"><span class="e">📖</span>Guide</a>
 </div></nav>
