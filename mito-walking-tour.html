@@ -189,17 +189,12 @@ table.price{background:#1f232d;border:1px solid var(--line)}table.price th,table
 <label>Number of people<select name="people"><option>1 (women only)</option><option selected>2</option><option>3</option></select></label>
 </div>
 <label>Questions / anything I should know<textarea name="msg" placeholder="Where you are staying (Tokyo, Mito…), food you can't eat, walking speed, or any questions."></textarea></label>
-<input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<button class="btn" type="submit" id="send">✉️ Send my tour request</button>
-<p style="font-size:13px;color:var(--muted);margin:0">Your request goes straight to my inbox (sent through FormSubmit). I'll reply by email.</p>
+<button class="btn" type="submit">✉️ Send my tour request</button>
+<p style="font-size:13px;color:var(--muted);margin:0">Your email app will open with your request. Just press send there.</p>
 </form>
-<div class="ok" id="ok" role="status">
-<b>Thank you! 🎉</b><br>I got your request. I'll check my schedule and reply to <b id="sentto"></b>. If you don't see my email, please check your spam folder.
-</div>
-<div class="ok" id="ng" role="alert">
-<b>Sorry, it didn't send. 🙏</b><br>Please try again, or email me at <code id="addr"></code><br>
-<a class="btn" id="mailapp" href="#" style="display:inline-block;padding:4px 10px;margin:6px 0 0;font-size:13px">Open my email app</a>
-<button type="button" class="btn" id="copy" style="display:inline-block;width:auto;padding:4px 10px;margin:6px 0 0;font-size:13px">Copy my request</button>
+<div class="ok" id="ok">
+<b>Almost done! 🎉</b><br>Your email app should be open now. Please press <b>send</b> there.<br>
+If nothing opened, email me at <code id="addr"></code> <button type="button" class="btn" id="copy" style="display:inline-block;width:auto;padding:4px 10px;margin:4px 0 0;font-size:13px">Copy my request</button>
 </div>
 </div></div>
 <div class="btns"><a class="btn" href="./">Open Kaho's Ibaraki app</a><a class="btn dark" href="https://www.youtube.com/@kahofromjapan" rel="noopener">▶ Watch on YouTube</a></div>
@@ -215,16 +210,8 @@ table.price{background:#1f232d;border:1px solid var(--line)}table.price th,table
     var d=new FormData(f),name=(d.get("name")||"").trim(),mail=(d.get("email")||"").trim();
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){alert("Please write your name and email.");return}
     last="Hi Kaho!\n\nMito walking tour request\n\nName: "+name+"\nEmail: "+mail+"\nCountry: "+(d.get("country")||"-")+"\nDate: "+(d.get("date")||"-")+"\nPlan: "+d.get("plan")+"\nPeople: "+d.get("people")+"\n\n"+(d.get("msg")||"");
-    if(d.get("_honey"))return;
-    var ok=document.getElementById("ok"),ng=document.getElementById("ng"),b=document.getElementById("send"),label=b.textContent,subject="Mito tour request from "+name;
-    ok.classList.remove("on");ng.classList.remove("on");b.disabled=true;b.textContent="Sending…";
-    fetch("https://formsubmit.co/ajax/"+a,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
-      _subject:subject,_replyto:mail,_template:"table",name:name,email:mail,country:d.get("country")||"-",date:d.get("date")||"-",plan:d.get("plan"),people:d.get("people"),message:d.get("msg")||"-"
-    })}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status)})}).then(function(){
-      document.getElementById("sentto").textContent=mail;ok.classList.add("on");f.reset();
-    }).catch(function(){
-      document.getElementById("mailapp").href="mailto:"+a+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(last);ng.classList.add("on");
-    }).then(function(){b.disabled=false;b.textContent=label});
+    location.href="mailto:"+a+"?subject="+encodeURIComponent("Mito tour request from "+name)+"&body="+encodeURIComponent(last);
+    document.getElementById("ok").classList.add("on");
   });
   document.getElementById("copy").addEventListener("click",function(){
     if(navigator.clipboard)navigator.clipboard.writeText(last).then(function(){alert("Copied! Paste it into an email to "+a)});
