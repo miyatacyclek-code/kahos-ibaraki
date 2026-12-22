@@ -111,7 +111,7 @@ table.price{background:#1f232d;border:1px solid var(--line)}table.price th,table
 <div class="by">by <b>Kaho</b> · I live in Ibaraki, 1 hour from Tokyo</div>
 <article>
 <p>Hi! I'm Kaho. Mito is about 1 hour 15 min from Tokyo (Ueno or Tokyo Station) by the limited express train “Hitachi” or “Tokiwa”, so it's an easy day trip. I'll show you around Kodokan and Kairakuen on foot, and tell you the stories behind them.</p>
-<p>Tell me your date with the form below. I'll read every request and reply by email. Sending a request is free and is not a booking yet.</p>
+<p>Tell me your date with the button below. I'll read every request and reply by email. Sending a request is free and is not a booking yet.</p>
 <h2>What we see</h2>
 <ul class="ideas">
 <li><b>Mito Castle: Otemon Gate &amp; Ninomaru Corner Tower</b><br>The big white gate and corner tower of Mito Castle, rebuilt in recent years. Free to see, and great for photos.</li>
@@ -155,7 +155,7 @@ table.price{background:#1f232d;border:1px solid var(--line)}table.price th,table
 </ul>
 <h2>How it works</h2>
 <ol>
-<li><b>Send a request</b> with this form. I'll check my schedule and reply by email.</li>
+<li><b>Send a request</b> with the button below. I'll check my schedule and reply by email.</li>
 <li><b>Pay in advance</b> to confirm. You can choose how to pay:<ul><li><b>PayPal</b>: pay with your PayPal account or a credit/debit card</li><li><b>Wise</b>: bank transfer in USD, EUR or GBP</li></ul></li>
 <li><b>Meet me at Mito Station</b> (North Exit) at 9:00 on the day.</li>
 </ol>
@@ -175,26 +175,9 @@ table.price{background:#1f232d;border:1px solid var(--line)}table.price th,table
 <div style="border:2px solid var(--gold);border-radius:18px;background:rgba(255,201,74,.1);padding:16px 18px;margin:18px 0;font-size:20px;line-height:1.55;color:var(--ink)"><b style="color:var(--gold);font-size:22px">⚠️ Please don't ask about my private life</b><br>Where I live, my relationships, my personal contacts or social accounts.<br>Questions about Mito, Ibaraki and life in Japan are very welcome!</div>
 <p>Can't come to Mito? <a href="guide-request.html">Talk with me on a video call</a> instead.</p>
 </article>
-<form id="gr" novalidate>
-<div class="row">
-<label>Your name<input name="name" autocomplete="name" required></label>
-<label>Your email<input name="email" type="email" autocomplete="email" required></label>
-</div>
-<div class="row">
-<label>Preferred date<small>Give 2–3 dates if you can</small><input name="date" placeholder="e.g. Dec 18 or Dec 20"></label>
-<label>Your country<input name="country" autocomplete="country-name"></label>
-</div>
-<div class="row">
-<label>Which plan?<select name="plan"><option>Plan A: Morning Walk, 3h (from $160)</option><option selected>Plan B: Walk + Local Lunch, 4h (from $200)</option><option>Plan C: Walk + Lunch + Senba Lake, 5h (from $320)</option><option>Not sure yet</option></select></label>
-<label>Number of people<select name="people"><option>1 (women only)</option><option selected>2</option><option>3</option></select></label>
-</div>
-<label>Questions / anything I should know<textarea name="msg" placeholder="Where you are staying (Tokyo, Mito…), food you can't eat, walking speed, or any questions."></textarea></label>
-<button class="btn" type="submit">✉️ Send my tour request</button>
-<p style="font-size:13px;color:var(--muted);margin:0">Your email app will open with your request. Just press send there.</p>
-</form>
-<div class="ok" id="ok">
-<b>Almost done! 🎉</b><br>Your email app should be open now. Please press <b>send</b> there.<br>
-If nothing opened, email me at <code id="addr"></code> <button type="button" class="btn" id="copy" style="display:inline-block;width:auto;padding:4px 10px;margin:4px 0 0;font-size:13px">Copy my request</button>
+<div id="request" style="margin-top:18px">
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd_VGROy4u0QNUAQ8nPE1pz7G7Hdi8NGhPI7T312bqxCwlrnQ/viewform" target="_blank" rel="noopener" style="display:block;font-size:18px;padding:16px 14px">✉️ Send my tour request</a>
+<p style="font-size:13px;line-height:1.5;color:var(--muted);margin:10px 0 0;text-align:center">Opens a short Google Form. It takes about 1 minute, and I'll reply by email.<br>Form not working? Email me at <a id="addr" href="#"></a></p>
 </div>
 </div></div>
 <div class="btns"><a class="btn" href="./">Open Kaho's Ibaraki app</a><a class="btn dark" href="https://www.youtube.com/@kahofromjapan" rel="noopener">▶ Watch on YouTube</a></div>
@@ -202,20 +185,8 @@ If nothing opened, email me at <code id="addr"></code> <button type="button" cla
 </div>
 <script>
 (function(){
-  var a=["miyatacyclek","gmail.com"].join("@");
-  document.getElementById("addr").textContent=a;
-  var f=document.getElementById("gr"),last="";
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var d=new FormData(f),name=(d.get("name")||"").trim(),mail=(d.get("email")||"").trim();
-    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){alert("Please write your name and email.");return}
-    last="Hi Kaho!\n\nMito walking tour request\n\nName: "+name+"\nEmail: "+mail+"\nCountry: "+(d.get("country")||"-")+"\nDate: "+(d.get("date")||"-")+"\nPlan: "+d.get("plan")+"\nPeople: "+d.get("people")+"\n\n"+(d.get("msg")||"");
-    location.href="mailto:"+a+"?subject="+encodeURIComponent("Mito tour request from "+name)+"&body="+encodeURIComponent(last);
-    document.getElementById("ok").classList.add("on");
-  });
-  document.getElementById("copy").addEventListener("click",function(){
-    if(navigator.clipboard)navigator.clipboard.writeText(last).then(function(){alert("Copied! Paste it into an email to "+a)});
-  });
+  var a=["miyatacyclek","gmail.com"].join("@"),l=document.getElementById("addr");
+  l.textContent=a;l.href="mailto:"+a+"?subject="+encodeURIComponent("Mito tour request");
 })();
 </script>
 </body>
